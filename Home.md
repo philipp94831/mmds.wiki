@@ -18,3 +18,9 @@ Everybody uses Wikipedia. Wikipedia is great because it provides almost all know
 
 
 #Evaluation
+
+![time](https://cloud.githubusercontent.com/assets/2177801/17891043/d0bc0678-6939-11e6-9144-7ec3259efb00.png)
+
+![recall](https://cloud.githubusercontent.com/assets/2177801/17891053/dd411cc6-6939-11e6-821c-6af7a80b382b.png)
+
+![combination](https://cloud.githubusercontent.com/assets/2177801/17891060/e45505f4-6939-11e6-9cc2-bebbc74135cf.png)
