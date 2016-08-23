@@ -1,9 +1,9 @@
 #Overview
 
-[Motivation](#motivation)
-[How it works](#how-it-works)
-[Usage](#usage)
-[Evaluation](#evaluation)
+1. [Motivation](#motivation)
+2. [How it works](#how-it-works)
+3. [Usage](#usage)
+4. [Evaluation](#evaluation)
 
 #Motivation
 
