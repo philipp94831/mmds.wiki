@@ -32,3 +32,5 @@ At first, the results were not that great so we tried to figure out, why. 8% of 
 ![recall](https://cloud.githubusercontent.com/assets/2177801/17891053/dd411cc6-6939-11e6-821c-6af7a80b382b.png)
 
 ![combination](https://cloud.githubusercontent.com/assets/2177801/17891060/e45505f4-6939-11e6-9cc2-bebbc74135cf.png)
+
+#Usage
