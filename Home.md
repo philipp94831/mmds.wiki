@@ -7,7 +7,13 @@
 
 #Motivation
 
-Everybody uses Wikipedia. Wikipedia is great because it provides almost all knowledge of the world accessible to anyone. Wikipedia is based on collaboration of users. The problem is, that not all knowledge of the users is part of Wikipedia. This is because they don't know, that it isn't there or they just don't realize that they could contribute it. Therefore, we developed a system that makes recommendations for users on Wikipedia which articles they could edit.
+Everybody uses Wikipedia. Wikipedia is great because it provides most knowledge of the world accessible to anyone. Wikipedia is based on collaboration of users. The problem is, that not all knowledge of the users is part of Wikipedia. This is because they don't know, that it isn't there or they just don't realize that they could contribute it. Therefore, we developed a system that makes recommendations for users on Wikipedia which articles they could edit. We had three main goals when developing this system:
+
+- Making good recommendations
+- Making fast recommendations
+- Develop a scalable system
+
+We want to make recommendations which actually help the users find articles to contribute to to improve Wikipedia's quality. Wikipedia is continuously growing and 100,000 edits are made per day (more than 1 per second) and we want to be able to make recommendations in real-time. Furthermore, the more than 800,000,000 edits of more than 28,000,000 users on roughly 5,000,000 articles form a very large data basis which still grows and we want our implementation to be able to handle this and scale for even more data.
 
 #How it works
 
