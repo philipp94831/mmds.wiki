@@ -2,8 +2,8 @@
 
 1. [Motivation](#motivation)
 2. [How it works](#how-it-works)
-3. [Usage](#usage)
-4. [Evaluation](#evaluation)
+3. [Evaluation](#evaluation)
+4. [Usage](#usage)
 
 #Motivation
 
