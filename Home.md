@@ -31,6 +31,16 @@ The second approach we tried is Collaborative Filtering (CF). Collaborative Filt
 
 At first, the results were not that great so we tried to figure out, why. 8% of all Wikipedia edits are made by bots. These bots usually edit articles across all topics and domains and so every user is somehow similar to a bot. Wikipedia provides a list of most bots and we were able to filter them out and improve our results. There are also some parameters for computing the model and we tried different configurations to achieve better results. The results the Collaborative Filtering delivered will follow later.
 
+##Other ideas
+
+Another idea we had to make recommendations was based on Wikipedia categories. We assumed that categories are good classifiers for articles and the similarity of articles based on categories gives good recommendations. We weren't able to finish this part since we hadn't had enough resources. The obstacles we identified were mainly related to the tree organization of Wikipedia categories and the differing depths of the branches of this tree.
+
+Other approaches one could think of make use of the link structure within Wikipedia. PageRank proved to be useful when dealing with linked data and we assume that this is also applicable in our context.
+
+##Combination
+
+
+
 #Evaluation
 
 ![time](https://cloud.githubusercontent.com/assets/2177801/17891043/d0bc0678-6939-11e6-9144-7ec3259efb00.png)
