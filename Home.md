@@ -212,3 +212,20 @@ Usage: <main class> [options]
        interval [0.0, 1.0]
        Default: 1.0
 ~~~
+
+##DumpParser
+
+~~~
+Usage: <main class> [options]
+  Options:
+    --help
+       
+       Default: false
+  * -input
+       Input data dir
+  * -output
+       Output data dir
+    -version
+       Version of Wikipedia data to use
+       Default: 20160407
+~~~
