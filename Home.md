@@ -76,3 +76,139 @@ For LDA we did not focus on scaling the resources available for computation but 
 ![scaling lda](https://cloud.githubusercontent.com/assets/2177801/18097923/4cad6690-6ee0-11e6-858c-5fc6b3f609d7.png)
 
 #Usage
+
+##App
+
+~~~
+Usage: <main class> [options]
+  Options:
+    --help
+       
+       Default: false
+  * -cf
+       Path to CF model
+  * -data
+       Path to historical data to make recommendations
+  * -fs
+       File system to use. May be either an HDFS URL or local
+       Default: local
+    -how-many
+       Number of recommendations to make
+       Default: 10
+  * -lda
+       Path to LDA model
+~~~
+
+##CFApp
+
+~~~
+Usage: <main class> [options]
+  Options:
+    --help
+       
+       Default: false
+  * -data
+       Path to historical data to make recommendations
+  * -fs
+       File system to use. May be either an HDFS URL or local
+       Default: local
+    -how-many
+       Number of recommendations to make
+       Default: 10
+  * -path
+       Path to CF model
+~~~
+
+##CFDemo
+
+~~~
+Usage: <main class> [options]
+  Options:
+    --help
+       
+       Default: false
+    -alpha
+       Weighting parameter for CF
+       Default: 1.0
+    -data
+       Path to edit data
+    -evaluate
+       Evaluate model using ground truth and historical data
+       Default: false
+  * -fs
+       File system to use. May be either an HDFS URL or local
+       Default: local
+    -ground-truth
+       Path to ground truth for evaluation
+    -history
+       Path to historical data to use for evaluation
+    -iterations
+       Number of iterations for CF
+       Default: 10
+    -lambda
+       Regularization parameter for CF
+       Default: 0.01
+    -log
+       Path to file where evaluation results should be logged
+  * -path
+       Path to save and read model from
+    -rank
+       Rank of matrix to use for CF
+       Default: 25
+~~~
+
+##LDAApp
+
+~~~
+Usage: <main class> [options]
+  Options:
+    --help
+       
+       Default: false
+  * -data
+       Path to historical data to make recommendations
+  * -fs
+       File system to use. May be either an HDFS URL or local
+       Default: local
+    -how-many
+       Number of recommendations to make
+       Default: 10
+  * -path
+       Path to LDA model
+~~~
+
+## LDADemo
+
+~~~
+Usage: <main class> [options]
+  Options:
+    --help
+       
+       Default: false
+    -data
+       Path to document data
+    -evaluate
+       Evaluate model using ground truth and historical data
+       Default: false
+  * -fs
+       File system to use. May be either an HDFS URL or local
+       Default: local
+    -ground-truth
+       Path to ground truth for evaluation
+    -history
+       Path to historical data to use for evaluation
+    -iterations
+       Number of iterations for LDA
+       Default: 10
+    -log
+       Path to file where evaluation results should be logged
+    -num-topics
+       Number of topics to use for LDA
+       Default: 400
+  * -path
+       Path to save and read model from
+    -sample
+       Ration how many documents should be used for model training. Must be in
+       interval [0.0, 1.0]
+       Default: 1.0
+~~~
