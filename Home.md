@@ -77,7 +77,7 @@ For LDA we did not focus on scaling the resources available for computation but 
 
 #Usage
 
-All of the following classes can be submitted to Spark. Use `mvn clean package` to build the jars. They will be located either in the core\target or parsing\target folder.
+All of the following classes can be submitted to Spark. Use `mvn clean package` to build the jars. They will be located either in the core\target or parsing\target folder. For almost every file path Spark syntax can be used to reference multiple files.
 
 ##App
 
@@ -95,7 +95,7 @@ Usage: <main class> [options]
        Path to CF model
   * -data
        Path to historical data to make recommendations
-  * -fs
+    -fs
        File system to use. May be either an HDFS URL or local
        Default: local
     -how-many
@@ -119,7 +119,7 @@ Usage: <main class> [options]
        Default: false
   * -data
        Path to historical data to make recommendations
-  * -fs
+    -fs
        File system to use. May be either an HDFS URL or local
        Default: local
     -how-many
@@ -149,7 +149,7 @@ Usage: <main class> [options]
     -evaluate
        Evaluate model using ground truth and historical data
        Default: false
-  * -fs
+    -fs
        File system to use. May be either an HDFS URL or local
        Default: local
     -history
@@ -185,7 +185,7 @@ Usage: <main class> [options]
        Default: false
   * -data
        Path to historical data to make recommendations
-  * -fs
+    -fs
        File system to use. May be either an HDFS URL or local
        Default: local
     -how-many
@@ -212,7 +212,7 @@ Usage: <main class> [options]
     -evaluate
        Evaluate model using ground truth and historical data
        Default: false
-  * -fs
+    -fs
        File system to use. May be either an HDFS URL or local
        Default: local
     -history
