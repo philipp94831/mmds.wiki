@@ -29,6 +29,8 @@ There were several challenges when dealing with LDA. First of all, the data need
 
 We really struggled with computing the LDA model. It turned out that memory was the crucial part for model computation. Using a Spark cluster with 10 workers and 2GB of memory for each worker was not enough so we decided to use Spark local mode with 60GB of memory and 16 cores. That way, we were able to compute the model in about 4 hours.
 
+![lda](https://cloud.githubusercontent.com/assets/2177801/18098519/d4cb07c4-6ee2-11e6-9d23-54c8402a82e9.PNG)
+
 ##Collaborative Filtering
 
 The second approach we tried is Collaborative Filtering (CF). Collaborative Filtering does not care about the articles themselves like LDA does, but about their similarity based on the users who edited them. CF is a classic recommender algorithm and frequently used. It requires a matrix organization of the data with a column for each article and a row for each user. The value of the cells originally corresponds to the rating of the article by the user. In our case, we don't have such an explicit rating and needed to build our own. We first decided to just take the number of edits the user had on an article, but this didn't took typos and minor edits into account. Therefore, we decided to calculate the rating based on the number of bytes a user changed in an article. It turned out to be a much better rating system. Having the user-article matrix, we were able to compute the model. Spark MLlib already provides an implementation of CF and the computed model can be saved to disk. Because saving and loading of the model did not work as advertised by Spark, we implemented our own version which performed well. Spark MLlib also provides methods to make recommendations. The basic approach is just to fill the empty cells in the rather sparse user-article matrix.
@@ -42,6 +44,8 @@ We were able to compute in about 20 minutes on a 10 worker Spark cluster with 2G
 Another idea we had to make recommendations was based on Wikipedia categories. We assumed that categories are good classifiers for articles and the similarity of articles based on categories gives good recommendations. We weren't able to finish this part since we hadn't had enough resources. The obstacles we identified were mainly related to the tree organization of Wikipedia categories and the differing depths of the branches of this tree.
 
 Other approaches one could think of make use of the link structure within Wikipedia. PageRank proved to be useful when dealing with linked data and we assume that this is also applicable in our context.
+
+![cf](https://cloud.githubusercontent.com/assets/2177801/18098549/fd7268a2-6ee2-11e6-8797-cbc669bb369e.PNG)
 
 ##Combination
 
