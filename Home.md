@@ -77,7 +77,13 @@ For LDA we did not focus on scaling the resources available for computation but 
 
 #Usage
 
+All of the following classes can be submitted to Spark. Use `mvn clean package` to build the jars. They will be located either in the core\target or parsing\target folder.
+
 ##App
+
+de.hpi.mmds.wiki.App in core
+
+Use this class to make recommendations using both LDA and CF. A LDA model and CF model need to be trained before and saved to file. The -data option should specify the files outputted from EditParser.
 
 ~~~
 Usage: <main class> [options]
@@ -101,6 +107,10 @@ Usage: <main class> [options]
 
 ##CFApp
 
+de.hpi.mmds.wiki.CFApp in core
+
+Use this class to make recommendations using CF. A CF model needs to be trained before and saved to file. The -data option should specify the files outputted from EditParser.
+
 ~~~
 Usage: <main class> [options]
   Options:
@@ -121,6 +131,10 @@ Usage: <main class> [options]
 
 ##CFDemo
 
+de.hpi.mmds.wiki.CFDemo in core
+
+Use this class to train a CF model. The -data, -history, and -test option should specify the files outputted from EditParser. Evaluation is also possible given some test and historical data.
+
 ~~~
 Usage: <main class> [options]
   Options:
@@ -138,8 +152,6 @@ Usage: <main class> [options]
   * -fs
        File system to use. May be either an HDFS URL or local
        Default: local
-    -ground-truth
-       Path to ground truth for evaluation
     -history
        Path to historical data to use for evaluation
     -iterations
@@ -155,9 +167,15 @@ Usage: <main class> [options]
     -rank
        Rank of matrix to use for CF
        Default: 25
+    -test
+       Path to test data for evaluation
 ~~~
 
 ##LDAApp
+
+de.hpi.mmds.wiki.LDAApp in core
+
+Use this class to make recommendations using LDA. A LDA model needs to be trained before and saved to file. The -data option should specify the files outputted from EditParser.
 
 ~~~
 Usage: <main class> [options]
@@ -179,6 +197,10 @@ Usage: <main class> [options]
 
 ## LDADemo
 
+de.hpi.mmds.wiki.LDADemo in core
+
+Use this class to train a LDAmodel. The -data, -history, and -test option should specify the files outputted from EditParser. Evaluation is also possible given some test and historical data.
+
 ~~~
 Usage: <main class> [options]
   Options:
@@ -193,8 +215,6 @@ Usage: <main class> [options]
   * -fs
        File system to use. May be either an HDFS URL or local
        Default: local
-    -ground-truth
-       Path to ground truth for evaluation
     -history
        Path to historical data to use for evaluation
     -iterations
@@ -211,9 +231,15 @@ Usage: <main class> [options]
        Ration how many documents should be used for model training. Must be in
        interval [0.0, 1.0]
        Default: 1.0
+    -test
+       Path to test data for evaluation
 ~~~
 
-##DumpParser
+##EditParser
+
+de.hpi.mmds.wiki.parsing.edits.EditParser in parsing
+
+Use this class to parse Wikipedia edit history into a CSV format. This class will automatically download the data if not available in the folder.
 
 ~~~
 Usage: <main class> [options]
@@ -225,7 +251,28 @@ Usage: <main class> [options]
        Input data dir
   * -output
        Output data dir
+    -split
+       Date where to split test and training data in the format dd.MM.yyyy
+       Default: 01.01.2012
     -version
        Version of Wikipedia data to use
        Default: 20160407
+~~~
+
+##ArticleParser
+
+de.hpi.mmds.wiki.parsing.articles.ArticleParser in parsing
+
+Use this class to parse Wikipedia article content into a document-term matrix. Download the file from Wikipedia dumps, e.g. https://dumps.wikimedia.org/enwiki/20160407/enwiki-20160407-pages-articles.xml.bz2, and extract the file.
+
+~~~
+Usage: <main class> [options]
+  Options:
+    --help
+       
+       Default: false
+  * -input
+       Input data dir
+  * -output
+       Output data dir
 ~~~
